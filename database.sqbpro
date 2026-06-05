@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="database.sqlite" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="27941"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="Country" custom_title="0" dock_id="1" table="4,7:mainCountry"/><dock_state state="000000ff00000000fd00000001000000020000000000000000fc0100000001fb000000160064006f0063006b00420072006f00770073006500310100000000ffffffff0000011e00ffffff000000000000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="SQL 1*">SELECT name
+FROM sqlite_master
+WHERE type='table';
+
+SELECT*FROM League;
+-----
+SELECT t.team_long_name, t.team_short_name
+FROM Team t
+JOIN Match m ON t.team_api_id = m.home_team_api_id
+JOIN League l ON m.league_id = l.id
+WHERE l.name = 'Spain LIGA BBVA'
+GROUP BY t.team_long_name
+ORDER BY t.team_long_name;</sql><sql name="SQL 2*">--posiciones completa de LaLiga 2015/2016 🏆
+SELECT 
+    t.team_long_name AS equipo,
+    COUNT(*) AS partidos,
+    SUM(CASE WHEN m.home_team_api_id = t.team_api_id AND m.home_team_goal &gt; m.away_team_goal THEN 1
+             WHEN m.away_team_api_id = t.team_api_id AND m.away_team_goal &gt; m.home_team_goal THEN 1 ELSE 0 END) AS victorias,
+    SUM(CASE WHEN m.home_team_api_id = t.team_api_id AND m.home_team_goal = m.away_team_goal THEN 1
+             WHEN m.away_team_api_id = t.team_api_id AND m.away_team_goal = m.home_team_goal THEN 1 ELSE 0 END) AS empates,
+    SUM(CASE WHEN m.home_team_api_id = t.team_api_id AND m.home_team_goal &lt; m.away_team_goal THEN 1
+             WHEN m.away_team_api_id = t.team_api_id AND m.away_team_goal &lt; m.home_team_goal THEN 1 ELSE 0 END) AS derrotas,
+    SUM(CASE WHEN m.home_team_api_id = t.team_api_id THEN m.home_team_goal
+             WHEN m.away_team_api_id = t.team_api_id THEN m.away_team_goal ELSE 0 END) AS goles_favor,
+    SUM(CASE WHEN m.home_team_api_id = t.team_api_id THEN m.away_team_goal
+             WHEN m.away_team_api_id = t.team_api_id THEN m.home_team_goal ELSE 0 END) AS goles_contra,
+    SUM(CASE WHEN m.home_team_api_id = t.team_api_id AND m.home_team_goal &gt; m.away_team_goal THEN 3
+             WHEN m.away_team_api_id = t.team_api_id AND m.away_team_goal &gt; m.home_team_goal THEN 3
+             WHEN m.home_team_api_id = t.team_api_id AND m.home_team_goal = m.away_team_goal THEN 1
+             WHEN m.away_team_api_id = t.team_api_id AND m.away_team_goal = m.home_team_goal THEN 1 ELSE 0 END) AS puntos
+FROM Team t
+JOIN Match m ON t.team_api_id = m.home_team_api_id OR t.team_api_id = m.away_team_api_id
+JOIN League l ON m.league_id = l.id
+WHERE l.name = 'Spain LIGA BBVA'
+AND m.season = '2015/2016'
+GROUP BY t.team_long_name
+ORDER BY puntos DESC; </sql><sql name="SQL 3*">----posiciones completa de LaLiga 2015/2016 🏆 con diferencia de goles
+SELECT 
+    t.team_long_name AS equipo,
+    COUNT(*) AS partidos,
+    SUM(CASE WHEN m.home_team_api_id = t.team_api_id AND m.home_team_goal &gt; m.away_team_goal THEN 1
+             WHEN m.away_team_api_id = t.team_api_id AND m.away_team_goal &gt; m.home_team_goal THEN 1 ELSE 0 END) AS victorias,
+    SUM(CASE WHEN m.home_team_api_id = t.team_api_id AND m.home_team_goal = m.away_team_goal THEN 1
+             WHEN m.away_team_api_id = t.team_api_id AND m.away_team_goal = m.home_team_goal THEN 1 ELSE 0 END) AS empates,
+    SUM(CASE WHEN m.home_team_api_id = t.team_api_id AND m.home_team_goal &lt; m.away_team_goal THEN 1
+             WHEN m.away_team_api_id = t.team_api_id AND m.away_team_goal &lt; m.home_team_goal THEN 1 ELSE 0 END) AS derrotas,
+    SUM(CASE WHEN m.home_team_api_id = t.team_api_id THEN m.home_team_goal
+             WHEN m.away_team_api_id = t.team_api_id THEN m.away_team_goal ELSE 0 END) AS goles_favor,
+    SUM(CASE WHEN m.home_team_api_id = t.team_api_id THEN m.away_team_goal
+             WHEN m.away_team_api_id = t.team_api_id THEN m.home_team_goal ELSE 0 END) AS goles_contra,
+    SUM(CASE WHEN m.home_team_api_id = t.team_api_id THEN m.home_team_goal
+             WHEN m.away_team_api_id = t.team_api_id THEN m.away_team_goal ELSE 0 END) -
+    SUM(CASE WHEN m.home_team_api_id = t.team_api_id THEN m.away_team_goal
+             WHEN m.away_team_api_id = t.team_api_id THEN m.home_team_goal ELSE 0 END) AS diferencia_goles,
+    SUM(CASE WHEN m.home_team_api_id = t.team_api_id AND m.home_team_goal &gt; m.away_team_goal THEN 3
+             WHEN m.away_team_api_id = t.team_api_id AND m.away_team_goal &gt; m.home_team_goal THEN 3
+             WHEN m.home_team_api_id = t.team_api_id AND m.home_team_goal = m.away_team_goal THEN 1
+             WHEN m.away_team_api_id = t.team_api_id AND m.away_team_goal = m.home_team_goal THEN 1 ELSE 0 END) AS puntos
+FROM Team t
+JOIN Match m ON t.team_api_id = m.home_team_api_id OR t.team_api_id = m.away_team_api_id
+JOIN League l ON m.league_id = l.id
+WHERE l.name = 'Spain LIGA BBVA'
+AND m.season = '2015/2016'
+GROUP BY t.team_long_name
+ORDER BY puntos DESC, diferencia_goles DESC;</sql><current_tab id="2"/></tab_sql></sqlb_project>
