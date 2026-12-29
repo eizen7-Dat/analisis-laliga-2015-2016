@@ -48,7 +48,7 @@ Base SQLite con más de 25,000 partidos de 11 ligas europeas (temporadas 2008-20
 5. Usé `CASE WHEN` para contemplar si el equipo jugó de local o de visitante, `GROUP BY` para agrupar por equipo y `ORDER BY puntos DESC, diferencia_goles DESC` para ordenar como una tabla real.
 
 ### Captura del resultado
-![Resultado de la consulta SQL](sql_tabla_posiciones.png)
+![Resultado de la consulta SQL](sql_tabla_posiciones.PNG)
 
 <details>
 <summary><b>Ver consulta SQL completa</b></summary>
