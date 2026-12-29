@@ -163,9 +163,9 @@ df = pd.read_sql_query(query, conn)
 
 ## 📊 Resultados destacados
 
-- 🥇 **FC Barcelona** campeón con **91 puntos** y 112 goles a favor.
-- 🥈 **Real Madrid** subcampeón con **90 puntos** y 110 goles a favor.
-- 🥉 **Atlético de Madrid** completó el podio de la temporada.
+- **FC Barcelona** campeón con **91 puntos** y 112 goles a favor.
+- **Real Madrid** subcampeón con **90 puntos** y 110 goles a favor.
+- **Atlético de Madrid** completó el podio de la temporada.
 - Existe una **relación positiva entre goles a favor y puntos**: los equipos que más goles anotan tienden a sumar más puntos.
 
 ---
@@ -179,7 +179,6 @@ df = pd.read_sql_query(query, conn)
 
 ---
 
-## 👤 Autor
+##  Autor
 
-**Franco Salazar**: Data Analytics  
-GitHub: [@franco27-dev](https://github.com/franco27-dev)
+**Francesco Salazar Franco**: Data Analytics  
